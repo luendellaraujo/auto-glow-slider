@@ -1,0 +1,389 @@
+/* Importação de fontes do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400..900&display=swap');
+
+/* Reset básico para todos os elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    font-family: "Montserrat", sans-serif;
+    /* font-family: "Orbitron", sans-serif; */
+}
+
+/* Estilos do body da página */
+body {
+    background-color: #0f0f1e;
+    color: #fff;
+    font-size: 16px;
+    overflow: hidden;
+}
+
+/* Estilos do cabeçalho */
+header {
+    position: fixed;
+    width: 90vw;
+    top: 0;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 3;
+}
+
+/* Estilo do logo */
+.logo {
+    font-family: "Orbitron", sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: #00f7ff;
+    text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+}
+
+/* Estilos do menu de navegação */
+header nav ul {
+    display: flex;
+    gap: 48px;
+}
+
+/* Estilo de cada item do menu */
+header nav ul li {
+    cursor: pointer;
+    position: relative; /* Necessário para o efeito da linha abaixo */
+    padding: 5px 0;
+}
+
+/* Cria a linha de efeito embaixo do item do menu */
+header nav ul li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: #00f7ff;
+    transition: width 0.2s ease;
+}
+
+/* Faz a linha aparecer quando passamos o mouse por cima */
+header nav ul li:hover::after {
+    width: 100%; 
+}
+
+/* Estilo do container principal da página */
+main {
+    height: 100vh;
+    position: relative;
+    background: linear-gradient(135deg, /* Ângulo de 135 graus (direção do gradiente: canto superior esquerdo para inferior direito) */
+    #0f0f1e 0%, /* Cor inicial (#0f0f1e) começa em 0% (início do gradiente) */
+    #1f1f3a 100%); /* Cor final (#1f1f3a) termina em 100% (fim do gradiente) */
+    
+    overflow: hidden;
+}
+
+/* Cria o efeito de brilho pulsante no fundo */
+main::before {
+    content: '';
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 247, 255, 0.2) 0%, rgba(15, 15, 30, 0) 70%);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: blur(50px);
+    z-index: 1;
+    pointer-events: none; /* Permite que eventos do mouse (como cliques) 'atravessem' este elemento, alcançando o que estiver por baixo. */
+    animation: pulse 4s infinite alternate; /* Aplica a animação de pulsar */
+}
+
+/* Define a animação de pulsar */
+@keyframes pulse {
+    0% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(0.8); /* Começa menor */
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.5); /* Termina maior */
+    }
+}
+
+/* Container da lista de itens do slider */
+.list {
+    width: 80%;
+    height: 100%;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Estilo de cada item individual do slider */
+.item {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /* Começa invisível */
+
+    /* Animação */
+    transform: translateX(100vw); /* Começa fora da tela, à direita */
+    transition: transform 0.7s ease-in-out, opacity 0.7s ease-in-out;
+}
+
+/* Estilo que mostra o item que está ativo (visível) */
+.active {
+    opacity: 1; /* Fica visível */
+    transform: translateX(0); /* Volta para a posição original (centro) */
+}
+
+/* Container da imagem do produto */
+.product-img {
+    width: 45%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Estilo da imagem do produto */
+.product-img img {
+    max-width: 80%;
+    max-height: 60%;
+    filter: drop-shadow(0 0 30px rgba(0, 247, 255, 0.3));
+
+    /* Animação */
+    transform: translateX(300px); /* Começa um pouco à direita */
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    transition-delay: 0.5s; /* Atraso para a animação começar depois do slide */
+}
+
+/* Animação para a imagem aparecer quando o slide fica ativo */
+.active .product-img img {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Container do conteúdo de texto */
+.content {
+    width: 55%;
+    padding-right: 80px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 2;
+}
+
+/* Estilo do nome do artista */
+.artist-name {
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: #00f7ff;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+
+    /* Animação */
+    transform: translateX(400px);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    transition-delay: 0.5s;
+}
+
+/* Animação para o nome do artista aparecer quando o slide fica ativo */
+.active .artist-name {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Estilo do nome principal do produto */
+.product-name {
+    font-size: 4.5rem;
+    font-family: "Orbitron", sans-serif;
+    line-height: 1.1;
+    margin-bottom: 20px;
+
+    /* Animação */
+    transform: translateX(400px);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    transition-delay: 0.5s;
+}
+
+/* Animação para o nome do produto aparecer quando o slide fica ativo */
+.active .product-name {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Estilo da descrição do produto */
+.description {
+    font-size: 1.1rem;
+    color: #b8b8d0;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 600px;
+
+    /* Animação */
+    transform: translateX(400px);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    transition-delay: 0.5s;
+}
+
+/* Animação para a descrição aparecer quando o slide fica ativo */
+.active .description {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Estilo do botão de ação */
+.btn {
+    padding: 12px 16px;
+    background: linear-gradient(90deg, #00f7ff, #0066ff);
+    border-radius: 30px;
+    color: #000;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+
+    /* Animação */
+    transform: translateX(400px);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    transition-delay: 0.5s;
+}
+
+/* Animação para o botão aparecer quando o slide fica ativo */
+.active .btn {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Efeito de hover para o botão, muda a cor de fundo */
+.btn:hover {
+    background: #65db36;
+}
+
+/* Container para as setas de navegação (esquerda/direita) */
+.arrows {
+    position: absolute;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+}
+
+/* Estilo de cada botão de seta */
+.arrow-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(0, 247, 255, 0.3);
+}
+
+/* Efeito de hover para os botões de seta */
+.arrow-btn:hover {
+    background-color: rgba(0, 247, 255, 0.2);
+    border-color: #00f7ff;
+}
+
+/* Container dos indicadores de slide (número e bolinhas) */
+.indicators {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    z-index: 5;
+}
+
+/* Estilo do número grande que mostra o slide atual */
+.numbers {
+    font-family: "Orbitron", sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+/* Estilos para as linhas de navegação */
+.dots {
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 40px;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+}
+
+/* Estilo da linha que representa o slide ativo */
+.dot.active {
+    background-color: #00f7ff;
+    box-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+}
+
+/* Estilos para os círculos decorativos no fundo */
+.tech-cricle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 247, 255, 0.2);
+}
+
+/* Posicionamento de cada círculo decorativo */
+.circle:nth-child(1) {
+    width: 200px;
+    height: 200px;
+    top: 10%;
+    left: 10%;
+}
+
+.circle:nth-child(2) {
+    width: 300px;
+    height: 300px;
+    top: 60%;
+    left: 80%;
+}
+
+.circle:nth-child(3) {
+    width: 150px;
+    height: 150px;
+    top: 70%;
+    left: 20%;
+}
+
+.circle:nth-child(4) {
+    width: 120px;
+    height: 120px;
+    top: 20%;
+    left: 70%;
+}

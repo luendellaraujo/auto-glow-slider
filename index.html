@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Music Store</title>
+</head>
+
+<body>
+
+    <!-- Cabeçalho da página -->
+    <header>
+        <div class="logo">Music Store</div> <!-- Logo da loja -->
+
+        <!-- Menu de navegação -->
+        <nav>
+            <ul>
+                <li>Home</li>
+                <li>Produtos</li>
+                <li>Contato</li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Conteúdo principal da página -->
+    <main>
+        <!-- Círculos decorativos de fundo -->
+        <div class="tech-circles">
+            <div class="circle"></div> <!-- Círculo decorativo 1 -->
+            <div class="circle"></div> <!-- Círculo decorativo 2 -->
+            <div class="circle"></div> <!-- Círculo decorativo 3 -->
+            <div class="circle"></div> <!-- Círculo decorativo 4 -->
+        </div>
+
+        <!-- Container do carrossel de produtos -->
+        <div class="list">
+
+            <!-- Primeiro item do carrossel (ativo por padrão) -->
+            <div class="item active">
+                <div class="product-img"> <!-- Imagem do produto -->
+                    <img src="./img/product-1.png" alt="product-1">
+                </div>
+
+                <!-- Descrição do produto -->
+                <div class="content">
+                    <p class="artist-name">Camila Cabello</p> <!-- Artista -->
+                    <p class="product-name">C,XOXO</p> <!-- Nome do álbum -->
+                    <p class="description">Álbum de pop experimental e R&B contemporâneo, marcando uma nova fase
+                        na carreira de Camila Cabello, com batidas eletrônicas, influências urbanas e letras que
+                        exploram temas como amor, desejo e autodescoberta.</p> <!-- Descrição -->
+                    <button class="btn">Saiba Mais</button> <!-- Botão de ação -->
+                </div>
+            </div>
+
+            <!-- Segundo item do carrossel -->
+            <div class="item">
+                <div class="product-img">
+                    <img src="./img/product-2.png" alt="product-2">
+                </div>
+                <div class="content">
+                    <p class="artist-name">Ariana Grande</p>
+                    <p class="product-name">Eternal Sunshine</p>
+                    <p class="description">Álbum conceitual de pop e R&B, inspirado em temas de amor, perda e
+                        renovação, com produção refinada, vocais etéreos e uma atmosfera sonora que mistura nostalgia e
+                        modernidade.</p>
+                    <button class="btn">Saiba Mais</button>
+                </div>
+            </div>
+
+            <!-- Terceiro item do carrossel -->
+            <div class="item">
+                <div class="product-img">
+                    <img src="./img/product-3.png" alt="product-3">
+                </div>
+                <div class="content">
+                    <p class="artist-name">Tate Mcrae</p>
+                    <p class="product-name">So Close To What</p>
+                    <p class="description">Álbum que une pop e R&B contemporâneo, mergulhando em temas como desilusão
+                        amorosa, autodescoberta e a
+                        angústia de estar tão perto e ainda tão longe da realização.</p>
+                    <button class="btn">Saiba Mais</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controles de navegação do carrossel -->
+        <div class="arrows">
+
+            <!-- Botão para voltar -->
+            <button class="arrow-btn" id="back">
+                <!-- Ícone SVG de seta para esquerda -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#ffff"
+                    class="bi bi-caret-left-fill" viewBox="0 0 16 16">
+                    <path
+                        d="m3.86 8.753 5.482 4.796c.646.566 1.658.106 1.658-.753V3.204a1 1 0 0 0-1.659-.753l-5.48 4.796a1 1 0 0 0 0 1.506z" />
+                </svg>
+            </button>
+
+            <!-- Botão para avançar -->
+            <button class="arrow-btn" id="next">
+                <!-- Ícone SVG de seta para direita -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#fff"
+                    class="bi bi-caret-right-fill" viewBox="0 0 16 16">
+                    <path
+                        d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Indicadores de posição do carrossel -->
+        <div class="indicators">
+            <div class="numbers">01</div> <!-- Número do slide atual -->
+            <div class="dots">
+                <div class="dot active"></div> <!-- Indicador do slide ativo -->
+                <div class="dot"></div> <!-- Indicador de slide não ativo -->
+                <div class="dot"></div> <!-- Indicador de slide não ativo -->
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
